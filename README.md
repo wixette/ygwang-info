@@ -15,12 +15,13 @@ src/
 └── utils/            # Shared TypeScript utilities
 static/               # Static assets served as-is (site SVGs, section images)
 docs/                 # Design documentation
-utils/                # Python helper scripts
 ```
 
 ## Local development
 
-Requires Node.js 22.23.4 or newer.
+Requires Node.js 24 (set in `engines` in `package.json`, which matches the
+DigitalOcean build) and a recent npm. npm 11.6.2 is known to write an incomplete
+`package-lock.json` that makes `npm ci` fail; 11.21.3 works.
 
 ```shell
 npm install
