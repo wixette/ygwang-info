@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
 
   type Item = { title: string; pubDate: Date; link: string; author: string; sortDate: Date };
 
-  const poemItems: Item[] = poems.map(e => ({
+  const poemItems: Item[] = sortByDate(poems).map(e => ({
     title: e.data.title,
     pubDate: e.data.date,
     link: `/poems/${poemSlug(e)}/`,
@@ -21,7 +21,7 @@ export async function GET(context: APIContext) {
     sortDate: e.data.date,
   }));
 
-  const essayItems: Item[] = essays.map(e => ({
+  const essayItems: Item[] = sortByDate(essays).map(e => ({
     title: e.data.title,
     pubDate: e.data.date,
     link: `/essays/${entrySlug(e)}/`,
@@ -29,7 +29,7 @@ export async function GET(context: APIContext) {
     sortDate: e.data.date,
   }));
 
-  const fictionItems: Item[] = fictions.map(e => ({
+  const fictionItems: Item[] = sortByDate(fictions).map(e => ({
     title: e.data.title,
     pubDate: e.data.date,
     link: `/fictions/${entrySlug(e)}/`,
@@ -37,7 +37,7 @@ export async function GET(context: APIContext) {
     sortDate: e.data.date,
   }));
 
-  const creationItems: Item[] = creations.map(e => ({
+  const creationItems: Item[] = sortByDate(creations).map(e => ({
     title: e.data.title,
     pubDate: e.data.date,
     link: `/creations/${entrySlug(e)}/`,

@@ -1,9 +1,14 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const POEM_FORMS = ['古近体', '词', '现代诗', '偈子', '骈文', '顺口溜', '其他'] as const;
 
+const load = (name: string) =>
+  glob({ pattern: '**/[^_]*.{md,mdx}', base: `./src/content/${name}` });
+
 const poemCollection = defineCollection({
-  type: 'content',
+  loader: load('poems'),
   schema: z.object({
     title: z.string(),
     author: z.string().default('王咏刚'),
@@ -15,8 +20,8 @@ const poemCollection = defineCollection({
   }),
 });
 
-const baseCollection = defineCollection({
-  type: 'content',
+const postCollection = (name: string) => defineCollection({
+  loader: load(name),
   schema: z.object({
     title: z.string(),
     author: z.string().default('王咏刚'),
@@ -29,7 +34,7 @@ const baseCollection = defineCollection({
 
 export const collections = {
   poems: poemCollection,
-  essays: baseCollection,
-  fictions: baseCollection,
-  creations: baseCollection,
+  essays: postCollection('essays'),
+  fictions: postCollection('fictions'),
+  creations: postCollection('creations'),
 };

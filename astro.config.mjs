@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
@@ -133,15 +134,19 @@ function remarkCjkLineBreaks() {
 
 export default defineConfig({
   site: 'https://ygwang.info',
+  // Keep HTML whitespace rules from Astro 5/6 (v7 defaults to 'jsx', which drops spaces between inline elements).
+  compressHTML: true,
   integrations: [
     mdx(),
     sitemap(),
     contentImagesIntegration(),
   ],
   markdown: {
-    remarkPlugins: [remarkMath, remarkContentImages, remarkCjkLineBreaks],
-    rehypePlugins: [[rehypeKatex, {}]],
-    remarkRehype: { allowDangerousHtml: true },
+    processor: unified({
+      remarkPlugins: [remarkMath, remarkContentImages, remarkCjkLineBreaks],
+      rehypePlugins: [[rehypeKatex, {}]],
+      remarkRehype: { allowDangerousHtml: true },
+    }),
   },
   outDir: './dist',
   publicDir: './static',

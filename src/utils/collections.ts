@@ -4,7 +4,9 @@ type AnyEntry = CollectionEntry<'poems'> | CollectionEntry<'essays'> | Collectio
 
 export function sortByDate<T extends AnyEntry>(entries: T[]): T[] {
   return [...entries].sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+    (a, b) =>
+      b.data.date.getTime() - a.data.date.getTime() ||
+      (a.id < b.id ? -1 : a.id > b.id ? 1 : 0) // same day: stable order by id
   );
 }
 

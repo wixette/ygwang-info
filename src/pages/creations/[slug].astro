@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import PostLayout from '@/layouts/PostLayout.astro';
 import YouTube from '@/components/YouTube.astro';
 import { sortByDate, getSiblings, entrySlug } from '@/utils/collections';
@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, allCreations } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 const { prev, next } = getSiblings(allCreations, entry);
 ---
 

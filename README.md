@@ -1,12 +1,13 @@
 # Source code of [ygwang.info](https://ygwang.info)
 
-The site is built with [Astro](https://astro.build/) (v5) and deployed as a fully static site.
+The site is built with [Astro](https://astro.build/) (v7) and deployed as a fully static site.
 
 ## Project structure
 
 ```
 src/
 ├── content/          # All content (poems, essays, fictions, creations)
+├── content.config.ts # Content collections: loaders and frontmatter schemas
 ├── components/       # Astro components (Header, Footer, PoemRenderer, …)
 ├── layouts/          # Page layouts (BaseLayout, PostLayout, ListLayout)
 ├── pages/            # File-based routes
@@ -18,6 +19,8 @@ utils/                # Python helper scripts
 ```
 
 ## Local development
+
+Requires Node.js 22.23.4 or newer.
 
 ```shell
 npm install
@@ -34,7 +37,7 @@ npm run preview # preview the build locally
 ## Content
 
 Content lives in `src/content/` as Markdown files with YAML frontmatter.
-New posts follow the same frontmatter schema defined in `src/content/config.ts`.
+New posts follow the same frontmatter schema defined in `src/content.config.ts`.
 
 Poems use a fenced code block inside `<div class="poem">` — the client-side
 `PoemRenderer` component detects traditional-form poems and applies
