@@ -16,5 +16,8 @@
     "rehype-katex": "^7.0.0",
     "remark-math": "^6.0.0",
     "unist-util-visit": "^5.2.0"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
